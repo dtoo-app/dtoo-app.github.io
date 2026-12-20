@@ -20,7 +20,7 @@
   header img { width:112px; height:112px; border-radius:26px; box-shadow:0 6px 18px rgba(59,51,70,.15); }
   h1 { font-size:44px; margin:16px 0 0; letter-spacing:2px; font-weight:900; }
   .tag { color:var(--sub); font-size:18px; font-weight:700; margin:4px 0 0; }
-  .lead { font-size:18px; text-align:center; margin:28px auto 8px; max-width:640px; }
+  .lead { font-size:18px; text-align:center; margin:28px auto 8px; max-width:640px; text-wrap:balance; }
   .shots { display:flex; gap:16px; justify-content:center; margin:28px 0; }
   .shots img { width:30%; max-width:220px; border-radius:22px; box-shadow:0 6px 18px rgba(59,51,70,.15); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 24px; margin:20px 0; }
@@ -30,8 +30,7 @@
   .soon { text-align:center; font-weight:700; color:var(--orange); font-size:18px; margin:28px 0 8px; }
   footer { text-align:center; color:var(--sub); font-size:14px; margin-top:32px; }
   footer a { color:var(--sub); margin:0 8px; }
-  [data-l] { display:none; }
-  body.ja [data-l="ja"], body.en [data-l="en"] { display:revert; }
+  body.ja [data-l="en"], body.en [data-l="ja"] { display:none; }
   @media (max-width:520px) { h1 { font-size:36px; } .shots { gap:8px; } }
 </style>
 </head>
@@ -47,8 +46,8 @@
     <p class="tag" data-l="en">Mix colors. Clear the board.</p>
   </header>
 
-  <p class="lead" data-l="ja">最短ルート、あなたは見つけられますか？<br>クリアするだけなら難しくありません。本当のパズルは、目標の手数で解くこと。</p>
-  <p class="lead" data-l="en">Can you find the shortest solution?<br>Clearing the board is easy. Clearing it in the fewest moves is the real puzzle.</p>
+  <p class="lead" data-l="ja">最短ルート、あなたは見つけられますか？<br>クリアするだけなら難しくありません。<br>本当のパズルは、目標の手数で解くこと。</p>
+  <p class="lead" data-l="en">Can you find the shortest solution?<br>Clearing the board is easy.<br>Clearing it in the fewest moves is the real puzzle.</p>
 
   <div class="shots" data-l="ja"><img src="ja1.jpg" alt="プレイ画面"><img src="ja2.jpg" alt="色を混ぜたところ"><img src="ja3.jpg" alt="クリア画面"></div>
   <div class="shots" data-l="en"><img src="en1.jpg" alt="Game screen"><img src="en2.jpg" alt="Mixing colors"><img src="en3.jpg" alt="Clear screen"></div>
