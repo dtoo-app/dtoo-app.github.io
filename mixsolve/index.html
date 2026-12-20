@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まぜとけ / MixSolve</title>
+<meta name="description" content="色を混ぜて解く、ひらめきパズル。Mix colors. Clear the board.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --bg:#f7f2ea; --card:#fffdf9; --ink:#3b3346; --sub:#7a7084; --line:#e6dccd; --orange:#f58a2c;
+          --red:#e8505b; --blue:#3f82e0; --yellow:#f2c230; --purple:#8e55cf; --green:#3fae62; --or:#f28a2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI","Noto Sans JP",sans-serif; line-height:1.7; }
+  .wrap { max-width:880px; margin:0 auto; padding:24px 20px 48px; }
+  .lang { text-align:right; font-size:14px; }
+  .lang button { background:none; border:1px solid var(--line); color:var(--sub); border-radius:999px; padding:4px 12px; font:inherit; cursor:pointer; }
+  .lang button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  header { text-align:center; margin:24px 0 8px; }
+  header img { width:112px; height:112px; border-radius:26px; box-shadow:0 6px 18px rgba(59,51,70,.15); }
+  h1 { font-size:44px; margin:16px 0 0; letter-spacing:2px; font-weight:900; }
+  .tag { color:var(--sub); font-size:18px; font-weight:700; margin:4px 0 0; }
+  .lead { font-size:18px; text-align:center; margin:28px auto 8px; max-width:640px; }
+  .shots { display:flex; gap:16px; justify-content:center; margin:28px 0; }
+  .shots img { width:30%; max-width:220px; border-radius:22px; box-shadow:0 6px 18px rgba(59,51,70,.15); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 24px; margin:20px 0; }
+  h2 { font-size:20px; margin:0 0 8px; }
+  ul { margin:0; padding-left:1.2em; }
+  .mix { font-weight:700; }
+  .soon { text-align:center; font-weight:700; color:var(--orange); font-size:18px; margin:28px 0 8px; }
+  footer { text-align:center; color:var(--sub); font-size:14px; margin-top:32px; }
+  footer a { color:var(--sub); margin:0 8px; }
+  [data-l] { display:none; }
+  body.ja [data-l="ja"], body.en [data-l="en"] { display:revert; }
+  @media (max-width:520px) { h1 { font-size:36px; } .shots { gap:8px; } }
+</style>
+</head>
+<body class="ja">
+<div class="wrap">
+  <div class="lang"><button id="bja" onclick="setL('ja')">日本語</button> <button id="ben" onclick="setL('en')">English</button></div>
+
+  <header>
+    <img src="icon.png" alt="">
+    <h1 data-l="ja"><span style="color:var(--red)">ま</span><span style="color:var(--blue)">ぜ</span><span style="color:var(--yellow)">と</span><span style="color:var(--purple)">け</span></h1>
+    <h1 data-l="en"><span style="color:var(--red)">M</span><span style="color:var(--blue)">i</span><span style="color:var(--yellow)">x</span><span style="color:var(--red)">S</span><span style="color:var(--blue)">o</span><span style="color:var(--purple)">l</span><span style="color:var(--green)">v</span><span style="color:var(--or)">e</span></h1>
+    <p class="tag" data-l="ja">色を混ぜて解く、ひらめきパズル</p>
+    <p class="tag" data-l="en">Mix colors. Clear the board.</p>
+  </header>
+
+  <p class="lead" data-l="ja">最短ルート、あなたは見つけられますか？<br>クリアするだけなら難しくありません。本当のパズルは、目標の手数で解くこと。</p>
+  <p class="lead" data-l="en">Can you find the shortest solution?<br>Clearing the board is easy. Clearing it in the fewest moves is the real puzzle.</p>
+
+  <div class="shots" data-l="ja"><img src="ja1.jpg" alt="プレイ画面"><img src="ja2.jpg" alt="色を混ぜたところ"><img src="ja3.jpg" alt="クリア画面"></div>
+  <div class="shots" data-l="en"><img src="en1.jpg" alt="Game screen"><img src="en2.jpg" alt="Mixing colors"><img src="en3.jpg" alt="Clear screen"></div>
+
+  <div class="card" data-l="ja">
+    <h2>遊び方</h2>
+    <ul>
+      <li>タイルをスワイプすると、何かにぶつかるまですべります</li>
+      <li>同じ色どうしがぶつかると消えます</li>
+      <li class="mix">あか＋あお＝むらさき、あお＋きいろ＝みどり、あか＋きいろ＝オレンジ</li>
+      <li>全部消せたらクリア。目標の手数で解くと星3つ</li>
+    </ul>
+  </div>
+  <div class="card" data-l="en">
+    <h2>How to play</h2>
+    <ul>
+      <li>Swipe a tile. It slides until it hits something.</li>
+      <li>Tiles of the same color disappear when they meet.</li>
+      <li class="mix">Red + blue = purple, blue + yellow = green, red + yellow = orange</li>
+      <li>Clear every tile to finish. Hit the goal moves for 3 stars.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-l="ja">
+    <h2>特長</h2>
+    <ul>
+      <li>4×4 を中心に、3×3 から 5×5 まで全100ステージ</li>
+      <li>「1手もどす」「はじめから」で、何度でも試せます</li>
+      <li>色ごとに記号付き。色の見分けが苦手な方も遊べます</li>
+      <li>オリジナルBGM。登録不要で、すぐに遊べます</li>
+    </ul>
+  </div>
+  <div class="card" data-l="en">
+    <h2>Features</h2>
+    <ul>
+      <li>100 stages, from 3x3 to 5x5, mostly 4x4</li>
+      <li>Undo and Restart as many times as you like</li>
+      <li>Every color has its own symbol, so it is easy to tell them apart</li>
+      <li>Original music. No sign-up needed.</li>
+    </ul>
+  </div>
+
+  <p class="soon" data-l="ja">iPhone 版、App Store で配信予定</p>
+  <p class="soon" data-l="en">Coming soon to the App Store for iPhone</p>
+
+  <footer>
+    <a href="https://sites.google.com/view/mazetoke/privacy-policy"><span data-l="ja">プライバシーポリシー</span><span data-l="en">Privacy Policy</span></a>
+    <a href="https://sites.google.com/view/mazetoke/contact"><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></a>
+    <div>&copy; 2026 Tomohiro Yamamoto</div>
+  </footer>
+</div>
+<script>
+  function setL(l) {
+    document.body.className = l;
+    document.documentElement.lang = l;
+    document.title = l === 'ja' ? 'まぜとけ / MixSolve' : 'MixSolve';
+    document.getElementById('bja').className = l === 'ja' ? 'on' : '';
+    document.getElementById('ben').className = l === 'en' ? 'on' : '';
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  setL(q === 'en' || q === 'ja' ? q : ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en'));
+</script>
+</body>
+</html>
